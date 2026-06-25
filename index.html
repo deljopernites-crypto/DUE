@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Due Date Notifier</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>📅 Project Due Date Notifier</h1>
+    <p class="subtitle">Mag-uupload ng Excel → automatic email kapag may due/overdue project</p>
+
+    <section class="card">
+      <h2>1. Email Settings</h2>
+      <label>Email kung saan ipapadala ang alerts:</label>
+      <input type="email" id="recipientEmail" value="estaciopaolo0@gmail.com" />
+    </section>
+
+    <section class="card">
+      <h2>2. Upload Excel File</h2>
+      <input type="file" id="fileInput" accept=".xlsx, .xls" />
+      <p class="hint">Dapat may columns: <b>Project Name</b>, <b>Area</b>, <b>Due Date</b></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Projects</h2>
+      <div class="summary">
+        <span class="badge overdue">Overdue: <b id="countOverdue">0</b></span>
+        <span class="badge due-soon">Due in 3 days: <b id="countDueSoon">0</b></span>
+        <span class="badge ok">OK: <b id="countOk">0</b></span>
+      </div>
+      <table id="projectsTable">
+        <thead>
+          <tr>
+            <th>Project Name</th>
+            <th>Area</th>
+            <th>Due Date</th>
+            <th>Days Left</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. Send Notifications</h2>
+      <button id="sendBtn" class="primary">📧 Send Email Alerts Ngayon</button>
+      <p id="status" class="status"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
